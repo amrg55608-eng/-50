@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Patients collection — one doc per patient visit
+    match /patients/{patientId} {
+      allow read: if true;
+      allow create: if request.resource.data.status == 'waiting'
+                    && request.resource.data.isCancelled == false;
+      allow update: if request.resource.data.diff(resource.data)
+                      .affectedKeys()
+                      .hasOnly(['status', 'editLogs', 'hasEdits', 'updatedAt', 'cancelledAt', 'cancelledBy', 'isCancelled'])
+                      || request.resource.data.diff(resource.data)
+                           .affectedKeys()
+                           .hasOnly(['name', 'visitType', 'price', 'paidAmount', 'paymentMethod', 'note', 'editLogs', 'hasEdits', 'updatedAt']);
+      allow delete: if false; // No hard deletes — ever
+    }
+
+    // Daily lock documents — one per date (YYYY-MM-DD)
+    match /days/{date} {
+      allow read: if true;
+      allow create, update: if request.resource.data.isClosed == true;
+      allow delete: if false;
+    }
+  }
+}

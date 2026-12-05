@@ -1,0 +1,43 @@
+﻿
+> clinic-pwa@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 55 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../../../Packages/AnthropicPBC.Claude_fnn82j28hfe8t/LocalCache/Local/Claude-3p/scratch-workspaces/29293226-8c71-4c32-9859-84d923624201/00000000-0000-4000-8000-000000000001/scratch-2026-12-05-9e253b/clinic-pwa/dist/registerSW.js                0.13 kB
+../../../../../../Packages/AnthropicPBC.Claude_fnn82j28hfe8t/LocalCache/Local/Claude-3p/scratch-workspaces/29293226-8c71-4c32-9859-84d923624201/00000000-0000-4000-8000-000000000001/scratch-2026-12-05-9e253b/clinic-pwa/dist/manifest.webmanifest         0.54 kB
+../../../../../../Packages/AnthropicPBC.Claude_fnn82j28hfe8t/LocalCache/Local/Claude-3p/scratch-workspaces/29293226-8c71-4c32-9859-84d923624201/00000000-0000-4000-8000-000000000001/scratch-2026-12-05-9e253b/clinic-pwa/dist/index.html                   1.13 kB │ gzip:   0.53 kB
+../../../../../../Packages/AnthropicPBC.Claude_fnn82j28hfe8t/LocalCache/Local/Claude-3p/scratch-workspaces/29293226-8c71-4c32-9859-84d923624201/00000000-0000-4000-8000-000000000001/scratch-2026-12-05-9e253b/clinic-pwa/dist/assets/index-BPsNniTe.css   16.02 kB │ gzip:   3.44 kB
+../../../../../../Packages/AnthropicPBC.Claude_fnn82j28hfe8t/LocalCache/Local/Claude-3p/scratch-workspaces/29293226-8c71-4c32-9859-84d923624201/00000000-0000-4000-8000-000000000001/scratch-2026-12-05-9e253b/clinic-pwa/dist/assets/index-BVzSqFnS.js   852.72 kB │ gzip: 259.49 kB
+
+node.exe : [plugin builtin:vite-reporter] 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.60s
+
+PWA v2.0.0
+mode      generateSW
+precache  12 entries (864.35 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 8.2s, longer than the 3.6s build.
+Hooks like `closeBundle` run after the build ends.
+
+  total  %build  calls   avg   max  callback
+   7.2s    100%      1  7.2s  7.2s  plugin vite-plugin-pwa:build · closeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
